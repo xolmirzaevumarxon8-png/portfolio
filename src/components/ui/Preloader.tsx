@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { PORTFOLIO_DATA } from '@/data/portfolioData';
 
 export default function Preloader({ onComplete }: { onComplete: () => void }) {
   const [progress, setProgress] = useState(0);
@@ -44,7 +45,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
               animate={{ scale: 1, opacity: 1 }}
               className="text-4xl font-black font-space text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 mb-6 tracking-tight"
             >
-              ALEX VANCE
+              {PORTFOLIO_DATA.developer.name.toUpperCase()}
             </motion.div>
 
             {/* Progress Bar Container */}

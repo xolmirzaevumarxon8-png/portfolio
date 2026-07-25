@@ -83,7 +83,7 @@ export default function Navbar({
                 <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               </span>
               <span className="text-[10px] uppercase tracking-widest text-cyan-400 font-mono-code">
-                Full Stack Architect
+                {PORTFOLIO_DATA.developer.title[lang]}
               </span>
             </div>
           </a>

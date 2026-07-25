@@ -54,7 +54,7 @@ export default function Hero({ onPlayHover, onPlayClick }: HeroProps) {
         >
           {lang === 'uz' ? 'Salom, Men ' : "Hi, I'm "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-300 drop-shadow-[0_0_35px_rgba(124,58,237,0.5)]">
-            Alex Vance
+            {PORTFOLIO_DATA.developer.name}
           </span>
         </motion.h1>
 

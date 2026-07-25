@@ -24,7 +24,7 @@ export default function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
       command: 'welcome',
       output: (
         <div className="text-cyan-400 space-y-1">
-          <div>ALEX VANCE ARCHITECTURE CLI v2.4.0 (x86_64-apple-darwin)</div>
+          <div>XOLMIRZAEV UMARXON ARCHITECTURE CLI v2.4.0 (x86_64-linux)</div>
           <div>Type <span className="text-purple-400 font-bold">&apos;help&apos;</span> to list available commands.</div>
         </div>
       ),
@@ -214,7 +214,7 @@ export default function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
                 <div className="w-3 h-3 rounded-full bg-amber-500/80" />
                 <div className="w-3 h-3 rounded-full bg-emerald-500/80" onClick={() => setIsMaximized(!isMaximized)} />
                 <span className="ml-3 text-xs font-mono text-slate-400 flex items-center gap-1.5">
-                  <TerminalIcon className="w-3.5 h-3.5 text-purple-400" /> alex-vance-zsh ~ (bash)
+                  <TerminalIcon className="w-3.5 h-3.5 text-purple-400" /> umarxon-portfolio ~ (bash)
                 </span>
               </div>
 
@@ -237,7 +237,7 @@ export default function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
                 <div key={log.id} className="space-y-1.5">
                   {log.command !== 'welcome' && (
                     <div className="flex items-center gap-2 text-slate-400 text-xs">
-                      <span className="text-emerald-400 font-bold">alex@vance-core</span>
+                      <span className="text-emerald-400 font-bold">umarxon@portfolio</span>
                       <span className="text-slate-600">:</span>
                       <span className="text-cyan-400">~</span>
                       <span className="text-slate-600">$</span>
@@ -250,7 +250,7 @@ export default function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
 
               {/* Active Prompt Line */}
               <form onSubmit={handleExecute} className="flex items-center gap-2 pt-2">
-                <span className="text-emerald-400 font-bold text-xs">alex@vance-core</span>
+                <span className="text-emerald-400 font-bold text-xs">umarxon@portfolio</span>
                 <span className="text-cyan-400 text-xs">~</span>
                 <span className="text-slate-400 text-xs">$</span>
                 <input

@@ -40,7 +40,7 @@ export default function CommandPalette({
 
   const items = [
     { name: 'Jump to Hero', category: 'Navigation', icon: User, action: () => { window.location.href = '#hero'; onClose(); } },
-    { name: 'About Alex Vance', category: 'Navigation', icon: User, action: () => { window.location.href = '#about'; onClose(); } },
+    { name: `About ${PORTFOLIO_DATA.developer.name}`, category: 'Navigation', icon: User, action: () => { window.location.href = '#about'; onClose(); } },
     { name: 'Skills & Stack', category: 'Navigation', icon: Code, action: () => { window.location.href = '#skills'; onClose(); } },
     { name: 'Experience Timeline', category: 'Navigation', icon: Briefcase, action: () => { window.location.href = '#experience'; onClose(); } },
     { name: 'Featured Projects', category: 'Navigation', icon: Layers, action: () => { window.location.href = '#projects'; onClose(); } },
