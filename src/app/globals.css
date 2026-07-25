@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand-bg: var(--bg-dark);
+  --color-brand-surface: var(--surface-dark);
+  --color-brand-primary: var(--primary-purple);
+  --color-brand-secondary: var(--secondary-blue);
+  --color-brand-accent: var(--accent-cyan);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root,
+[data-theme="purple-cyan"] {
+  --bg-dark: #050816;
+  --surface-dark: #0F172A;
+  --primary-purple: #7C3AED;
+  --secondary-blue: #3B82F6;
+  --accent-cyan: #22D3EE;
+  --text-white: #FFFFFF;
+  --text-muted: #94A3B8;
+  --glow-primary: rgba(124, 58, 237, 0.4);
+  --glow-accent: rgba(34, 211, 238, 0.3);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="matrix-green"] {
+  --bg-dark: #030A05;
+  --surface-dark: #091A0D;
+  --primary-purple: #10B981;
+  --secondary-blue: #059669;
+  --accent-cyan: #34D399;
+  --text-white: #FFFFFF;
+  --text-muted: #6EE7B7;
+  --glow-primary: rgba(16, 185, 129, 0.4);
+  --glow-accent: rgba(52, 211, 153, 0.3);
+}
+
+[data-theme="sunset-amber"] {
+  --bg-dark: #0F050A;
+  --surface-dark: #1F0A14;
+  --primary-purple: #F43F5E;
+  --secondary-blue: #FB923C;
+  --accent-cyan: #FBBF24;
+  --text-white: #FFFFFF;
+  --text-muted: #FCA5A5;
+  --glow-primary: rgba(244, 63, 94, 0.4);
+  --glow-accent: rgba(251, 191, 36, 0.3);
+}
+
+[data-theme="royal-blue"] {
+  --bg-dark: #040814;
+  --surface-dark: #0A122A;
+  --primary-purple: #2563EB;
+  --secondary-blue: #0284C7;
+  --accent-cyan: #38BDF8;
+  --text-white: #FFFFFF;
+  --text-muted: #93C5FD;
+  --glow-primary: rgba(37, 99, 235, 0.4);
+  --glow-accent: rgba(56, 189, 248, 0.3);
+}
+
+html, body {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark) !important;
+  color: var(--text-white);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  selection-background-color: var(--primary-purple);
+  selection-color: #ffffff;
+}
+
+/* Dynamic Glassmorphism Classes */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.4s ease;
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.4) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--glow-primary);
+  box-shadow: 0 0 25px var(--glow-primary), 0 0 10px var(--glow-accent);
+  transform: translateY(-4px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-purple);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* Keyframes & Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.font-space {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-jetbrains-mono), monospace;
 }
